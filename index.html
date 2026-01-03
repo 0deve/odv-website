@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-layer" id="bg-layer"></div>
+    
+    <div class="container">
+        
+        <div class="left-panel">
+            <div class="logo">OdV</div>
+            <nav class="nav-box">
+                <div class="nav-links-container">
+                    <a href="https://tv.odeve.uk" class="nav-btn jellyfin">
+                        <span class="btn-text">Jellyfin</span>
+                    </a>
+                    <a href="https://poze.odeve.uk" class="nav-btn photos">
+                        <span class="btn-text">Photos</span>
+                    </a>
+                    <a href="https://status.odeve.uk" class="nav-btn status">
+                        <span class="btn-text">Status</span>
+                    </a>
+                    <a href="https://github.com/0deve" class="nav-btn github">
+                        <span class="btn-text">Github</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+
+        <main class="right-panel">
+            <h1 id="clock">00:00</h1>
+
+            <div class="middle-section">
+                <div class="weather-circles">
+                    <div class="circle-widget">
+                        <span id="weather-temp" class="widget-value">--°C</span>
+                    </div>
+                    <div class="circle-widget">
+                        <span id="weather-icon" class="widget-icon">...</span>
+                    </div>
+                </div>
+
+                <div class="calendar-box">
+                    <div id="calendar-grid" class="calendar-grid"></div>
+                </div>
+            </div>
+
+            <p id="full-date">Luni, 1 Ianuarie 2026</p>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
