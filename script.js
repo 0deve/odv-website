@@ -1,5 +1,11 @@
-const lat = 44.4268;
-const long = 26.1025;
+//official iasi coords 
+const lat = 47.1585;
+const long = 27.6014;
+
+// month
+let calendarDate = new Date();
+// manual theme
+let manualTheme = null; 
 
 function updateTimeAndTheme() {
     const now = new Date();
@@ -10,23 +16,49 @@ function updateTimeAndTheme() {
     const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
     document.getElementById('full-date').innerText = now.toLocaleDateString('ro-RO', options);
 
+    // bg
     const bgLayer = document.getElementById('bg-layer');
-    if (hour >= 18 || hour < 6) {
+    const themeCheckbox = document.getElementById('theme-checkbox');
+    
+    let isNight;
+
+    if (manualTheme !== null) {
+        isNight = (manualTheme === 'night');
+    } else {
+        isNight = (hour >= 18 || hour < 6);
+    }
+
+    if (isNight) {
         bgLayer.className = 'background-layer night';
+        themeCheckbox.checked = true;
     } else {
         bgLayer.className = 'background-layer day';
+        themeCheckbox.checked = false;
     }
 }
 
+document.getElementById('theme-checkbox').addEventListener('change', (e) => {
+    if (e.target.checked) {
+        manualTheme = 'night';
+    } else {
+        manualTheme = 'day';
+    }
+    updateTimeAndTheme();
+});
+
 function generateCalendar() {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+    
     const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth();
-    const today = now.getDate();
 
     const firstDayOfMonth = new Date(year, month, 1).getDay(); 
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     
+    // header calendar
+    const monthYear = calendarDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    document.getElementById('calendar-month-year').innerText = monthYear;
+
     const grid = document.getElementById('calendar-grid');
     grid.innerHTML = '';
 
@@ -43,17 +75,26 @@ function generateCalendar() {
         dayCell.innerText = day;
         dayCell.className = 'cal-day';
 
-        if (day < today) {
-            dayCell.classList.add('past');
-        } else if (day === today) {
+        const isToday = (day === now.getDate() && month === now.getMonth() && year === now.getFullYear());
+
+        if (isToday) {
             dayCell.classList.add('today');
-        } else {
-            dayCell.classList.add('future');
         }
 
         grid.appendChild(dayCell);
     }
 }
+
+// listener for calendar
+document.getElementById('prev-month').addEventListener('click', () => {
+    calendarDate.setMonth(calendarDate.getMonth() - 1);
+    generateCalendar();
+});
+
+document.getElementById('next-month').addEventListener('click', () => {
+    calendarDate.setMonth(calendarDate.getMonth() + 1);
+    generateCalendar();
+});
 
 async function fetchWeather() {
     try {

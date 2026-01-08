@@ -6,53 +6,79 @@
     <title>Home</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="background-layer" id="bg-layer"></div>
-    
-    <div class="container">
-        
-        <div class="left-panel">
+
+    <div class="theme-toggle-container">
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-checkbox">
+            <span class="slider round">
+                <i class="fa-solid fa-sun icon-sun"></i>
+                <i class="fa-solid fa-moon icon-moon"></i>
+            </span>
+        </label>
+    </div>
+
+    <div class="app-layout">
+        <aside class="sidebar">
             <div class="logo">OdV</div>
-            <nav class="nav-box">
-                <div class="nav-links-container">
-                    <a href="https://tv.odeve.uk" class="nav-btn jellyfin">
-                        <span class="btn-text">Jellyfin</span>
-                    </a>
-                    <a href="https://poze.odeve.uk" class="nav-btn photos">
-                        <span class="btn-text">Photos</span>
-                    </a>
-                    <a href="https://status.odeve.uk" class="nav-btn status">
-                        <span class="btn-text">Status</span>
-                    </a>
-                    <a href="https://github.com/0deve" class="nav-btn github">
-                        <span class="btn-text">Github</span>
-                    </a>
-                </div>
+            
+            <nav class="nav-menu">
+                <a href="https://tv.odeve.uk" class="nav-item jellyfin">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Jellyfin</span>
+                </a>
+                <a href="https://poze.odeve.uk" class="nav-item photos">
+                    <i class="fa-solid fa-image"></i>
+                    <span>Poze</span>
+                </a>
+                <a href="https://status.odeve.uk" class="nav-item status">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Status</span>
+                </a>
+                <a href="https://github.com/0deve" class="nav-item github">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Github</span>
+                </a>
             </nav>
-        </div>
+        </aside>
 
-        <main class="right-panel">
-            <h1 id="clock">00:00</h1>
-
-            <div class="middle-section">
-                <div class="weather-circles">
-                    <div class="circle-widget">
-                        <span id="weather-temp" class="widget-value">--°C</span>
-                    </div>
-                    <div class="circle-widget">
-                        <span id="weather-icon" class="widget-icon">...</span>
-                    </div>
+        <main class="dashboard-container">
+            <div class="glass-card">
+                <div class="header-section">
+                    <h1 id="clock">00:00</h1>
                 </div>
 
-                <div class="calendar-box">
-                    <div id="calendar-grid" class="calendar-grid"></div>
+                <div class="info-section">
+                    <div class="calendar-wrapper">
+                        <div class="calendar-header">
+                            <span id="calendar-month-year">Ianuarie 2026</span>
+                            <div class="cal-controls">
+                                <i class="fa-solid fa-chevron-left" id="prev-month"></i>
+                                <i class="fa-solid fa-chevron-right" id="next-month"></i>
+                            </div>
+                        </div>
+                        <div class="weekdays-grid">
+                            <div>Lu</div><div>Ma</div><div>Mi</div><div>Jo</div><div>Vi</div><div>Sâ</div><div>Du</div>
+                        </div>
+                        <div id="calendar-grid" class="days-grid"></div>
+                    </div>
+
+                    <div class="weather-wrapper">
+                        <div class="weather-main">
+                            <span id="weather-temp">--°C</span>
+                        </div>
+                        <div class="weather-icon-box">
+                            <span id="weather-icon">☀</span>
+                        </div>
+                        <p id="full-date">Luni, 1 Ianuarie</p>
+                    </div>
                 </div>
             </div>
-
-            <p id="full-date">Luni, 1 Ianuarie 2026</p>
         </main>
     </div>
 
